@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel & Copilot : maîtrisez vos données, automatisez vos rapports | BG Formateur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ── */
+    :root {
+      --navy:   #1a2d4f;
+      --blue:   #1e5fa8;
+      --teal:   #1d7a8c;
+      --silver: #8ea3b8;
+      --light:  #eef2f7;
+      --white:  #ffffff;
+      --text:   #1e293b;
+      --muted:  #556070;
+      --accent: #3b9fd1;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(26,45,79,.10);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute; left: -999px; top: 0;
+      background: var(--navy); color: #fff;
+      padding: .4rem 1rem; border-radius: 0 0 6px 0;
+      font-size: .9rem; z-index: 9999;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ── Header / Hero ── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #22497a 60%, var(--teal) 100%);
+      color: var(--white);
+      padding: 2.5rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      right: -80px; bottom: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.4rem;
+    }
+    .logo-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: .7rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    }
+    .logo-wrap img { height: 64px; width: auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .25rem .9rem;
+      color: #b8d4ee;
+    }
+    header h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    header h1 span { color: #7ec8e8; }
+    .tagline {
+      font-size: 1.05rem;
+      color: #c2d8ed;
+      max-width: 560px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem;
+      margin-top: .3rem;
+    }
+    .meta-chip {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 2rem;
+      padding: .3rem .9rem;
+      font-size: .88rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      color: #e2eef8;
+    }
+    .meta-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    nav a {
+      color: #b8cfe4;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .92rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: .85rem 1.2rem;
+      white-space: nowrap;
+      transition: background .2s, color .2s;
+      text-decoration: none;
+      display: block;
+    }
+    nav a:hover { background: rgba(255,255,255,.08); color: var(--white); }
+
+    /* ── Layout Sections ── */
+    .section {
+      padding: 4rem 1.5rem;
+    }
+    .section:nth-child(odd) { background: var(--white); }
+    .section:nth-child(even) { background: var(--light); }
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    /* ── Objectifs ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid #d4dfed;
+      border-top: 3px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.2rem;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,45,79,.14); }
+    .card-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+    .card p { font-size: .92rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── Public & Prérequis ── */
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .info-box {
+      background: var(--white);
+      border: 1px solid #d4dfed;
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .info-box h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .info-box ul { list-style: none; }
+    .info-box ul li {
+      padding: .25rem 0;
+      font-size: .93rem;
+      color: var(--muted);
+      display: flex;
+      gap: .5rem;
+      align-items: baseline;
+    }
+    .info-box ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+    /* ── Accordéon ── */
+    .accordion { display: flex; flex-direction: column; gap: .7rem; }
+    .acc-item {
+      background: var(--white);
+      border: 1px solid #d4dfed;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(26,45,79,.06);
+    }
+    .acc-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: background .2s;
+    }
+    .acc-btn:hover { background: var(--light); }
+    .acc-btn[aria-expanded="true"] { background: var(--light); color: var(--blue); }
+    .acc-arrow {
+      flex-shrink: 0;
+      transition: transform .25s;
+      color: var(--silver);
+    }
+    .acc-btn[aria-expanded="true"] .acc-arrow { transform: rotate(180deg); color: var(--blue); }
+    .acc-seq {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--blue);
+      color: #fff;
+      padding: .15rem .6rem;
+      border-radius: .3rem;
+      margin-right: .5rem;
+    }
+    .acc-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease;
+    }
+    .acc-panel.open { max-height: 400px; }
+    .acc-content {
+      padding: .5rem 1.3rem 1.2rem;
+      font-size: .93rem;
+      color: var(--muted);
+      border-top: 1px solid #e8eef6;
+    }
+
+    /* ── Méthodes ── */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.1rem;
+    }
+    .method-card {
+      background: var(--white);
+      border: 1px solid #d4dfed;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .method-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+    .method-card p { font-size: .9rem; color: var(--muted); }
+
+    /* ── Bannière Copilot ── */
+    .copilot-banner {
+      background: linear-gradient(120deg, var(--navy), #1b5ca0, var(--teal));
+      border-radius: var(--radius);
+      padding: 2rem 2rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .copilot-banner .emoji { font-size: 2.8rem; }
+    .copilot-banner h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #7ec8e8;
+      margin-bottom: .3rem;
+    }
+    .copilot-banner p { font-size: .92rem; color: #c2d8ed; }
+
+    /* ── Évaluation ── */
+    .eval-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .eval-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--white);
+      border: 1px solid #d4dfed;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .eval-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: .4rem;
+    }
+    .eval-card p { font-size: .9rem; color: var(--muted); }
+
+    /* ── Distanciel ── */
+    .distanciel-box {
+      background: linear-gradient(135deg, #f0f6ff, #e8f4f8);
+      border: 1px solid #c5dbee;
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .distanciel-box .big-icon { font-size: 3rem; }
+    .distanciel-box h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .3rem;
+    }
+    .distanciel-box p { font-size: .93rem; color: var(--muted); }
+
+    /* ── Téléchargements ── */
+    .dl-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: .75rem 1.4rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 2px 10px rgba(30,95,168,.25);
+    }
+    .btn-dl:hover {
+      background: var(--navy);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .btn-dl svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      color: #b8cfe4;
+      padding: 2.5rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .footer-block h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--white);
+      margin-bottom: .7rem;
+    }
+    .footer-block p, .footer-block a {
+      font-size: .88rem;
+      color: #8eafc9;
+      line-height: 1.8;
+    }
+    .footer-block a:hover { color: var(--white); }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .8rem;
+      color: #5a7ea0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .two-cols { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 1.4rem; }
+      .btn-dl { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#programme" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="data:image/jpeg;base64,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" alt="BG Formateur & Consultant Informatique" />
+      </div>
+      <span class="badge">Formation professionnelle · 2026</span>
+      <h1>Excel &amp; Copilot :<br><span>Maîtrisez vos données,</span><br>automatisez vos rapports</h1>
+      <p class="tagline">TCD avancés, reporting automatisé et intelligence artificielle intégrée à Excel 365 — en une demi-journée.</p>
+      <div class="meta-row">
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          6 octobre 2026 – 9h00 à 12h30
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10 A3 3 0 1 1 9 10 A3 3 0 0 1 15 10z"/><path d="M12 21 C12 21 5 15 5 10 a7 7 0 0 1 14 0 c0 5-7 11-7 11z"/></svg>
+          Formation distancielle – Classe virtuelle
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          ½ journée · 3h30
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ NAV ══ -->
+  <nav aria-label="Navigation principale">
+    <div class="nav-inner">
+      <a href="#objectifs">Objectifs</a>
+      <a href="#public">Public</a>
+      <a href="#programme">Programme</a>
+      <a href="#methodes">Méthodes</a>
+      <a href="#evaluation">Évaluation</a>
+      <a href="#modalite">Modalité</a>
+      <a href="#telechargements">Téléchargements</a>
+    </div>
+  </nav>
+
+
+  <!-- ══ ILLUSTRATION ══ -->
+  <section class="section" id="illustration" style="background: var(--light); padding: 2.5rem 1.5rem;">
+    <div class="section-inner">
+      <div style="border-radius: 14px; overflow: hidden; box-shadow: 0 6px 32px rgba(26,45,79,.13);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-label="Illustration Excel et Copilot IA" style="display:block;width:100%;height:auto;">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a2d4f"/>
+              <stop offset="55%" style="stop-color:#1e5fa8"/>
+              <stop offset="100%" style="stop-color:#1d7a8c"/>
+            </linearGradient>
+            <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(255,255,255,0.10)"/>
+              <stop offset="100%" style="stop-color:rgba(255,255,255,0.03)"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background -->
+          <rect width="900" height="280" fill="url(#bgGrad)"/>
+
+          <!-- Grid lines subtle -->
+          <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+            <line x1="0" y1="56" x2="900" y2="56"/>
+            <line x1="0" y1="112" x2="900" y2="112"/>
+            <line x1="0" y1="168" x2="900" y2="168"/>
+            <line x1="0" y1="224" x2="900" y2="224"/>
+            <line x1="150" y1="0" x2="150" y2="280"/>
+            <line x1="300" y1="0" x2="300" y2="280"/>
+            <line x1="450" y1="0" x2="450" y2="280"/>
+            <line x1="600" y1="0" x2="600" y2="280"/>
+            <line x1="750" y1="0" x2="750" y2="280"/>
+          </g>
+
+          <!-- Decorative circle top right -->
+          <circle cx="820" cy="-20" r="130" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="820" cy="-20" r="90" fill="rgba(255,255,255,0.04)"/>
+
+          <!-- LEFT : Excel TCD card -->
+          <rect x="40" y="44" width="230" height="192" rx="12" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <!-- Excel icon green -->
+          <rect x="58" y="62" width="32" height="32" rx="6" fill="#217346"/>
+          <text x="74" y="84" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="white">X</text>
+          <text x="100" y="76" font-family="Arial" font-weight="bold" font-size="13" fill="white">Excel 365</text>
+          <text x="100" y="93" font-family="Arial" font-size="10" fill="#7ec8e8">Tableaux croisés dynamiques</text>
+
+          <!-- Mini table TCD -->
+          <rect x="58" y="108" width="196" height="116" rx="6" fill="rgba(0,0,0,0.25)"/>
+          <!-- Header row -->
+          <rect x="58" y="108" width="196" height="22" rx="6" fill="rgba(30,95,168,0.6)"/>
+          <text x="70" y="123" font-family="Arial" font-size="9" fill="white" font-weight="bold">Région</text>
+          <text x="140" y="123" font-family="Arial" font-size="9" fill="white" font-weight="bold">CA (€)</text>
+          <text x="210" y="123" font-family="Arial" font-size="9" fill="white" font-weight="bold">%</text>
+          <!-- Rows -->
+          <text x="70" y="142" font-family="Arial" font-size="9" fill="#c2d8ed">Nord</text>
+          <text x="140" y="142" font-family="Arial" font-size="9" fill="#c2d8ed">142 500</text>
+          <text x="210" y="142" font-family="Arial" font-size="9" fill="#4ade80">38%</text>
+          <line x1="58" y1="147" x2="254" y2="147" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <text x="70" y="161" font-family="Arial" font-size="9" fill="#c2d8ed">Sud</text>
+          <text x="140" y="161" font-family="Arial" font-size="9" fill="#c2d8ed">98 200</text>
+          <text x="210" y="161" font-family="Arial" font-size="9" fill="#facc15">26%</text>
+          <line x1="58" y1="166" x2="254" y2="166" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <text x="70" y="180" font-family="Arial" font-size="9" fill="#c2d8ed">Est</text>
+          <text x="140" y="180" font-family="Arial" font-size="9" fill="#c2d8ed">86 000</text>
+          <text x="210" y="180" font-family="Arial" font-size="9" fill="#f87171">23%</text>
+          <line x1="58" y1="185" x2="254" y2="185" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <text x="70" y="199" font-family="Arial" font-size="9" fill="#c2d8ed">Ouest</text>
+          <text x="140" y="199" font-family="Arial" font-size="9" fill="#c2d8ed">48 100</text>
+          <text x="210" y="199" font-family="Arial" font-size="9" fill="#a78bfa">13%</text>
+          <!-- Total -->
+          <rect x="58" y="207" width="196" height="17" rx="0" fill="rgba(30,95,168,0.3)"/>
+          <text x="70" y="219" font-family="Arial" font-size="9" fill="white" font-weight="bold">TOTAL</text>
+          <text x="140" y="219" font-family="Arial" font-size="9" fill="white" font-weight="bold">374 800</text>
+          <text x="210" y="219" font-family="Arial" font-size="9" fill="white" font-weight="bold">100%</text>
+
+          <!-- CENTER : Arrow + AI spark -->
+          <g filter="url(#glow)">
+            <path d="M290 140 L360 140" stroke="#7ec8e8" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <polygon points="356,135 368,140 356,145" fill="#7ec8e8"/>
+          </g>
+          <!-- Spark icon -->
+          <circle cx="329" cy="118" r="16" fill="rgba(126,200,232,0.12)" stroke="rgba(126,200,232,0.3)" stroke-width="1"/>
+          <text x="329" y="124" text-anchor="middle" font-size="16">✨</text>
+          <text x="329" y="162" text-anchor="middle" font-family="Arial" font-size="9" fill="#7ec8e8">Copilot</text>
+          <text x="329" y="174" text-anchor="middle" font-family="Arial" font-size="9" fill="#7ec8e8">analyse</text>
+
+          <!-- RIGHT : Copilot card -->
+          <rect x="378" y="44" width="230" height="192" rx="12" fill="url(#cardGrad)" stroke="rgba(126,200,232,0.3)" stroke-width="1.5"/>
+          <!-- Copilot icon -->
+          <circle cx="410" cy="78" r="18" fill="rgba(126,200,232,0.15)" stroke="#7ec8e8" stroke-width="1.5"/>
+          <text x="410" y="85" text-anchor="middle" font-size="18">🤖</text>
+          <text x="440" y="74" font-family="Arial" font-weight="bold" font-size="13" fill="white">Copilot</text>
+          <text x="440" y="89" font-family="Arial" font-size="10" fill="#7ec8e8">pour Excel 365</text>
+
+          <!-- Chat bubbles -->
+          <rect x="395" y="108" width="196" height="36" rx="8" fill="rgba(30,95,168,0.4)"/>
+          <text x="408" y="122" font-family="Arial" font-size="9" fill="#c2d8ed">💬 "Analyse les ventes par région</text>
+          <text x="408" y="137" font-family="Arial" font-size="9" fill="#c2d8ed">    et crée un graphique"</text>
+
+          <rect x="395" y="152" width="196" height="50" rx="8" fill="rgba(29,122,140,0.3)" stroke="rgba(126,200,232,0.2)" stroke-width="1"/>
+          <text x="408" y="167" font-family="Arial" font-size="9" fill="#7ec8e8" font-weight="bold">✅ Copilot suggère :</text>
+          <text x="408" y="181" font-family="Arial" font-size="9" fill="#c2d8ed">→ Graphique barres empilées</text>
+          <text x="408" y="195" font-family="Arial" font-size="9" fill="#c2d8ed">→ TCD par trimestre + filtre</text>
+
+          <!-- Far RIGHT : Bar chart -->
+          <rect x="628" y="44" width="232" height="192" rx="12" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="648" y="70" font-family="Arial" font-weight="bold" font-size="11" fill="white">📊 Dashboard généré</text>
+
+          <!-- Bars -->
+          <rect x="648" y="170" width="28" height="50" rx="3" fill="#1e5fa8" opacity="0.9"/>
+          <rect x="684" y="145" width="28" height="75" rx="3" fill="#1d7a8c" opacity="0.9"/>
+          <rect x="720" y="120" width="28" height="100" rx="3" fill="#3b9fd1" opacity="0.9"/>
+          <rect x="756" y="155" width="28" height="65" rx="3" fill="#1e5fa8" opacity="0.7"/>
+          <rect x="792" y="135" width="28" height="85" rx="3" fill="#1d7a8c" opacity="0.7"/>
+          <!-- Labels -->
+          <text x="662" y="230" text-anchor="middle" font-family="Arial" font-size="8" fill="#8eafc9">T1</text>
+          <text x="698" y="230" text-anchor="middle" font-family="Arial" font-size="8" fill="#8eafc9">T2</text>
+          <text x="734" y="230" text-anchor="middle" font-family="Arial" font-size="8" fill="#8eafc9">T3</text>
+          <text x="770" y="230" text-anchor="middle" font-family="Arial" font-size="8" fill="#8eafc9">T4</text>
+          <text x="806" y="230" text-anchor="middle" font-family="Arial" font-size="8" fill="#8eafc9">T5</text>
+          <!-- Trend line -->
+          <polyline points="662,172 698,147 734,122 770,157 806,137" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4,2"/>
+          <circle cx="662" cy="172" r="3" fill="#facc15"/>
+          <circle cx="698" cy="147" r="3" fill="#facc15"/>
+          <circle cx="734" cy="122" r="3" fill="#facc15"/>
+          <circle cx="770" cy="157" r="3" fill="#facc15"/>
+          <circle cx="806" cy="137" r="3" fill="#facc15"/>
+          <!-- Baseline -->
+          <line x1="640" y1="220" x2="850" y2="220" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+          <!-- Bottom tagline -->
+          <rect x="0" y="252" width="900" height="28" fill="rgba(0,0,0,0.25)"/>
+          <text x="450" y="270" text-anchor="middle" font-family="Arial" font-size="11" fill="rgba(255,255,255,0.6)" letter-spacing="3">EXCEL 365  ·  TCD AVANCÉS  ·  COPILOT IA  ·  REPORTING AUTOMATISÉ</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OBJECTIFS ══ -->
+  <section class="section" id="objectifs" aria-labelledby="titre-objectifs">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-objectifs">🎯 Objectifs pédagogiques</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <p>Approfondir l'utilisation des <strong>tableaux croisés dynamiques</strong> pour des analyses fiables.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <p>Produire des <strong>rapports professionnels et visuels</strong> à partir de données métier réelles.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <p>Utiliser <strong>Copilot dans Excel</strong> pour accélérer l'analyse et générer des insights automatiquement.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <p>Automatiser la <strong>création et l'actualisation</strong> de rapports Excel récurrents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PUBLIC & PRÉREQUIS ══ -->
+  <section class="section" id="public" aria-labelledby="titre-public">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-public">👥 Public &amp; Prérequis</h2>
+      <div class="two-cols">
+        <div class="info-box">
+          <h3>Public cible</h3>
+          <ul>
+            <li>Cadres et professionnels de PME/PMI</li>
+            <li>Utilisateurs d'Excel au quotidien</li>
+            <li>Personnes ayant déjà pratiqué les TCD simples</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Prérequis</h3>
+          <ul>
+            <li>Utiliser Excel régulièrement</li>
+            <li>Savoir créer un tableau croisé dynamique simple</li>
+            <li>Disposer d'Excel 365 (pour Copilot)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROGRAMME ══ -->
+  <section class="section" id="programme" aria-labelledby="titre-programme">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-programme">📚 Programme détaillé</h2>
+      <div class="accordion" role="list">
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" aria-expanded="false" aria-controls="seq1">
+            <span><span class="acc-seq">Séq. 1</span> Structurer les données pour fiabiliser un TCD</span>
+            <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-panel" id="seq1" role="region">
+            <div class="acc-content">
+              Analyse d'un fichier mal structuré, identification des problèmes courants (doublons, formats mixtes, cellules vides) puis transformation en tableau structuré Excel prêt pour les TCD.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" aria-expanded="false" aria-controls="seq2">
+            <span><span class="acc-seq">Séq. 2</span> TCD avancés</span>
+            <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-panel" id="seq2" role="region">
+            <div class="acc-content">
+              Utilisation des segments et chronologies, création de champs et éléments calculés, mise en forme avancée, consolidation de plusieurs sources, construction d'un rapport dynamique complet.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" aria-expanded="false" aria-controls="seq3">
+            <span><span class="acc-seq">Séq. 3</span> Automatiser les rapports</span>
+            <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-panel" id="seq3" role="region">
+            <div class="acc-content">
+              Actualisation automatique des TCD, création de modèles de rapports réutilisables, graphiques TCD dynamiques, construction d'un mini dashboard interactif avec slicers.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" aria-expanded="false" aria-controls="seq4">
+            <span><span class="acc-seq">Séq. 4</span> Copilot pour Excel – l'IA au service de vos données</span>
+            <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-panel" id="seq4" role="region">
+            <div class="acc-content">
+              Prise en main de Copilot dans Excel 365 : prompts efficaces, génération automatique d'analyses et de synthèses, suggestions graphiques intelligentes, accélération du reporting métier.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bannière Copilot -->
+      <div class="copilot-banner" style="margin-top:1.8rem;">
+        <div class="emoji">🤖</div>
+        <div>
+          <h3>Nouveauté : Copilot dans Excel 365</h3>
+          <p>Découvrez comment l'IA intégrée à Excel analyse vos données, génère des graphiques et suggère des formules — en langage naturel, sans code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MÉTHODES ══ -->
+  <section class="section" id="methodes" aria-labelledby="titre-methodes">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-methodes">🛠 Méthodes pédagogiques</h2>
+      <div class="methods-grid">
+        <div class="method-card">
+          <div class="method-icon">💼</div>
+          <p><strong>80 % pratique</strong><br>Exercices sur cas métiers ventes, RH, finance</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">🖥️</div>
+          <p><strong>Démonstrations guidées</strong><br>Étape par étape, en direct</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">📁</div>
+          <p><strong>Fichiers Excel fournis</strong><br>Mise en situation sur données réelles</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">🤖</div>
+          <p><strong>Initiation à Copilot</strong><br>IA intégrée à votre environnement 365</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ÉVALUATION ══ -->
+  <section class="section" id="evaluation" aria-labelledby="titre-eval">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-eval">✅ Évaluation &amp; Sanction</h2>
+      <div class="eval-row">
+        <div class="eval-card">
+          <h3>Modalités d'évaluation</h3>
+          <p>Exercices pratiques tout au long de la formation et réalisation d'un <strong>mini reporting dynamique</strong> en fin de session.</p>
+        </div>
+        <div class="eval-card">
+          <h3>Sanction</h3>
+          <p><strong>Attestation de fin de formation</strong> remise à chaque participant ayant suivi l'intégralité de la session.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODALITÉ ══ -->
+  <section class="section" id="modalite" aria-labelledby="titre-modalite">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-modalite">💻 Modalité &amp; Accès</h2>
+      <div class="distanciel-box">
+        <div class="big-icon">🌐</div>
+        <div>
+          <h3>Formation 100 % distancielle – Classe virtuelle</h3>
+          <p><strong>Date :</strong> Mardi 6 octobre 2026 – 9h00 à 12h30 (3h30)<br>
+          <strong>Outil :</strong> Zoom · <a href="#zoom-link" id="zoom-link" style="color:var(--accent); font-weight:600;">🔗 Lien de connexion à venir</a><br>
+          <strong>Matériel requis :</strong> PC avec Excel 365, webcam recommandée, connexion internet stable</p>
+        </div>
+      </div>
+      <p style="margin-top:1.2rem; font-size:.88rem; color:var(--muted);">
+        📌 <em>Cette formation se déroule entièrement à distance. Aucun déplacement n'est nécessaire.</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ TÉLÉCHARGEMENTS ══ -->
+  <section class="section" id="telechargements" aria-labelledby="titre-dl">
+    <div class="section-inner">
+      <h2 class="section-title" id="titre-dl">📥 Documents à télécharger</h2>
+      <p style="margin-bottom:1.4rem; color:var(--muted); font-size:.95rem;">Retrouvez ci-dessous tous les documents relatifs à cette formation.</p>
+      <div class="dl-row">
+        <a href="programme.pdf" class="btn-dl" download aria-label="Télécharger le programme de formation (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+          Programme de formation (PDF)
+        </a>
+        <a href="livret-stagiaire.pdf" class="btn-dl" download aria-label="Télécharger le livret stagiaire (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+          Livret stagiaire (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-block">
+        <h4>Formateur</h4>
+        <p>Bruno Gélin<br>
+          BG Formateur &amp; Consultant Informatique<br>
+          <a href="mailto:brunogelin56@hotmail.com">brunogelin56@hotmail.com</a><br>
+          <a href="tel:+33634339553">06 34 33 95 53</a>
+        </p>
+      </div>
+      <div class="footer-block">
+        <h4>Formation</h4>
+        <p>Excel &amp; Copilot : maîtrisez vos données, automatisez vos rapports<br>
+          6 octobre 2026 · 9h00–12h30 · Zoom<br>
+          Attestation de fin de formation
+        </p>
+      </div>
+      <div class="footer-block">
+        <h4>Accessibilité &amp; inclusion</h4>
+        <p>
+          Toute situation de handicap ou besoin spécifique doit être signalé avant la session.<br>
+          <a href="#" aria-label="Politique d'inclusion et gestion du handicap (lien à venir)">
+            Politique d'inclusion et gestion du handicap →
+          </a><br>
+          <small style="color:#4a7090;">(lien à compléter par l'organisme)</small>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 BG Formateur &amp; Consultant Informatique – Tous droits réservés ·
+      <a href="mailto:brunogelin56@hotmail.com">Contact</a>
+    </div>
+  </footer>
+
+  <!-- ══ SCRIPT ACCORDÉON ══ -->
+  <script>
+    document.querySelectorAll('.acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        // ferme tous
+        document.querySelectorAll('.acc-btn').forEach(b => {
+          b.setAttribute('aria-expanded', 'false');
+          document.getElementById(b.getAttribute('aria-controls')).classList.remove('open');
+        });
+        // ouvre celui cliqué si était fermé
+        if (!expanded) {
+          btn.setAttribute('aria-expanded', 'true');
+          document.getElementById(btn.getAttribute('aria-controls')).classList.add('open');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
